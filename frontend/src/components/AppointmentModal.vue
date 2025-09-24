@@ -181,6 +181,49 @@ export default {
       }
     }
 
+    const formatDateForInput = (dateString) => {
+      if (!dateString) return ''
+      
+      // Handle ISO date format (e.g., "2024-01-15T00:00:00.000000Z")
+      if (dateString.includes('T')) {
+        const datePart = dateString.split('T')[0] // Extract "2024-01-15"
+        return datePart // Already in YYYY-MM-DD format
+      }
+      
+      // If already in YYYY-MM-DD format, return as is
+      if (dateString.includes('-') && dateString.split('-')[0].length === 4) {
+        return dateString
+      }
+      
+      // Convert DD-MM-YYYY to YYYY-MM-DD for HTML date input
+      if (dateString.includes('-') && dateString.split('-')[0].length === 2) {
+        const [day, month, year] = dateString.split('-')
+        return `${year}-${month}-${day}`
+      }
+      
+      return dateString
+    }
+
+    const formatTimeForInput = (timeString) => {
+      if (!timeString) return ''
+      // If already in 24-hour format, return as is
+      if (!timeString.includes('AM') && !timeString.includes('PM')) {
+        return timeString
+      }
+      // Convert 12-hour format to 24-hour format for HTML time input
+      const [time, ampm] = timeString.split(' ')
+      const [hours, minutes] = time.split(':')
+      let hour = parseInt(hours, 10)
+      
+      if (ampm === 'PM' && hour !== 12) {
+        hour += 12
+      } else if (ampm === 'AM' && hour === 12) {
+        hour = 0
+      }
+      
+      return `${hour.toString().padStart(2, '0')}:${minutes}`
+    }
+
     const resetForm = () => {
       form.value = {
         patient_id: '',
@@ -199,8 +242,8 @@ export default {
         form.value = {
           patient_id: newAppointment.patient_id || '',
           doctor_id: newAppointment.doctor_id || '',
-          appointment_date: newAppointment.appointment_date || '',
-          appointment_time: newAppointment.appointment_time || '',
+          appointment_date: formatDateForInput(newAppointment.appointment_date) || '',
+          appointment_time: formatTimeForInput(newAppointment.appointment_time) || '',
           status: newAppointment.status || 'scheduled',
           notes: newAppointment.notes || ''
         }
@@ -228,6 +271,8 @@ export default {
         }
         
         emit('success')
+        // Set a flag to trigger dashboard refresh
+        localStorage.setItem('appointment_created', Date.now().toString())
         closeModal()
       } catch (err) {
         console.error('Error saving appointment:', err)

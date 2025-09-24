@@ -1,18 +1,18 @@
 <template>
-  <div class="min-h-screen bg-gray-50">
+  <div class="min-h-screen bg-gradient-to-br from-blue-50 via-white to-blue-100">
     <!-- Modern Navigation -->
-    <nav class="bg-white shadow-sm border-b border-gray-200">
+    <nav class="bg-white/90 backdrop-blur-sm shadow-lg border-b border-blue-200">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex justify-between h-16">
           <!-- Logo and Brand -->
           <div class="flex items-center">
             <div class="flex-shrink-0 flex items-center">
-              <div class="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center mr-3">
-                <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 20 20">
+              <div class="w-10 h-10 bg-gradient-to-br from-blue-600 to-blue-700 rounded-xl flex items-center justify-center mr-3 shadow-lg">
+                <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
                   <path fill-rule="evenodd" d="M3 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z" clip-rule="evenodd"/>
                 </svg>
               </div>
-              <h1 class="text-xl font-bold text-gray-900">Hospital Management</h1>
+              <h1 class="text-xl font-bold bg-gradient-to-r from-blue-600 to-blue-800 bg-clip-text text-transparent">Hospital Management</h1>
             </div>
           </div>
 
@@ -21,7 +21,7 @@
             <router-link
               to="/"
               class="inline-flex items-center px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200"
-              :class="$route.path === '/' ? 'bg-blue-50 text-blue-700 border-b-2 border-blue-500' : 'text-gray-600 hover:text-gray-900 hover:bg-gray-50'"
+              :class="$route.path === '/' ? 'bg-gradient-to-r from-blue-50 to-blue-100 text-blue-700 border-b-2 border-blue-500 shadow-sm' : 'text-gray-600 hover:text-blue-600 hover:bg-blue-50'"
             >
               <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2H5a2 2 0 00-2-2z"/>
@@ -32,7 +32,7 @@
             <router-link
               to="/patients"
               class="inline-flex items-center px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200"
-              :class="$route.path === '/patients' ? 'bg-blue-50 text-blue-700 border-b-2 border-blue-500' : 'text-gray-600 hover:text-gray-900 hover:bg-gray-50'"
+              :class="$route.path === '/patients' ? 'bg-gradient-to-r from-blue-50 to-blue-100 text-blue-700 border-b-2 border-blue-500 shadow-sm' : 'text-gray-600 hover:text-blue-600 hover:bg-blue-50'"
             >
               <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
@@ -43,7 +43,7 @@
               v-if="authStore.userRole === 'admin' || authStore.userRole === 'doctor'"
               to="/doctors"
               class="inline-flex items-center px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200"
-              :class="$route.path === '/doctors' ? 'bg-blue-50 text-blue-700 border-b-2 border-blue-500' : 'text-gray-600 hover:text-gray-900 hover:bg-gray-50'"
+              :class="$route.path === '/doctors' ? 'bg-gradient-to-r from-blue-50 to-blue-100 text-blue-700 border-b-2 border-blue-500 shadow-sm' : 'text-gray-600 hover:text-blue-600 hover:bg-blue-50'"
             >
               <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
@@ -53,7 +53,7 @@
             <router-link
               to="/appointments"
               class="inline-flex items-center px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200"
-              :class="$route.path === '/appointments' ? 'bg-blue-50 text-blue-700 border-b-2 border-blue-500' : 'text-gray-600 hover:text-gray-900 hover:bg-gray-50'"
+              :class="$route.path === '/appointments' ? 'bg-gradient-to-r from-blue-50 to-blue-100 text-blue-700 border-b-2 border-blue-500 shadow-sm' : 'text-gray-600 hover:text-blue-600 hover:bg-blue-50'"
             >
               <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
@@ -110,27 +110,27 @@
           <div class="flex items-center space-x-4">
             <!-- Desktop User Dropdown -->
             <div class="hidden sm:block relative" @click.stop="toggleUserDropdown">
-              <button class="flex items-center space-x-2 p-2 rounded-md hover:bg-gray-50 transition-colors duration-200">
-                <div class="w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center">
-                  <svg class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <button class="flex items-center space-x-2 p-2 rounded-lg hover:bg-blue-50 transition-colors duration-200 border border-transparent hover:border-blue-200">
+                <div class="w-8 h-8 bg-gradient-to-br from-blue-500 to-blue-600 rounded-full flex items-center justify-center shadow-md">
+                  <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
                   </svg>
                 </div>
-                <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg class="w-4 h-4 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
                 </svg>
               </button>
               
               <!-- User Dropdown Menu -->
-              <div v-show="userDropdownOpen" class="absolute right-0 mt-2 w-56 bg-white rounded-md shadow-lg py-1 z-50 border border-gray-200">
-                <div class="px-4 py-3 border-b border-gray-100">
-                  <div class="text-sm font-medium text-gray-900">{{ authStore.userName }}</div>
-                  <div class="text-sm text-gray-500 capitalize">{{ authStore.userRole }}</div>
+              <div v-show="userDropdownOpen" class="absolute right-0 mt-2 w-56 bg-white/95 backdrop-blur-sm rounded-xl shadow-xl py-1 z-50 border border-blue-200">
+                <div class="px-4 py-3 border-b border-blue-100 bg-gradient-to-r from-blue-50 to-blue-100">
+                  <div class="text-sm font-medium text-blue-900">{{ authStore.userName }}</div>
+                  <div class="text-sm text-blue-600 capitalize">{{ authStore.userRole }}</div>
                 </div>
                 <router-link
                   to="/profile"
                   @click="closeUserDropdown"
-                  class="block w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 transition-colors duration-200"
+                  class="block w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-700 transition-colors duration-200"
                 >
                   <div class="flex items-center">
                     <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">

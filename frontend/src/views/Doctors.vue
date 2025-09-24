@@ -3,10 +3,10 @@
     <!-- Page Header -->
     <div class="md:flex md:items-center md:justify-between">
       <div class="flex-1 min-w-0">
-        <h2 class="text-2xl font-bold leading-7 text-gray-900 sm:text-3xl sm:truncate">
+        <h2 class="text-2xl font-bold leading-7 bg-gradient-to-r from-blue-600 to-blue-800 bg-clip-text text-transparent sm:text-3xl sm:truncate">
           Doctors
         </h2>
-        <p class="mt-1 text-sm text-gray-500">
+        <p class="mt-1 text-sm text-blue-600">
           Manage doctor profiles and specializations
         </p>
       </div>
@@ -14,7 +14,7 @@
         <button 
           v-if="authStore.userRole === 'admin'"
           @click="openAddModal" 
-          class="inline-flex items-center px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
+          class="inline-flex items-center px-6 py-3 border border-transparent rounded-xl shadow-lg text-sm font-medium text-white bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-all duration-200"
         >
           <svg class="-ml-1 mr-2 h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/>
@@ -25,8 +25,8 @@
     </div>
     
     <!-- Search and Filter -->
-    <div class="bg-white shadow rounded-lg">
-      <div class="px-4 py-5 sm:p-6">
+    <div class="bg-gradient-to-br from-white to-blue-50 shadow-xl rounded-xl border border-blue-100">
+      <div class="px-6 py-6 sm:p-8">
         <div class="space-y-4">
           <!-- Search -->
           <div>
@@ -73,11 +73,11 @@
     </div>
 
     <!-- Doctors Table -->
-    <div class="bg-white shadow rounded-lg">
-      <div class="px-4 py-5 sm:p-6">
+    <div class="bg-gradient-to-br from-white to-blue-50 shadow-xl rounded-xl border border-blue-100">
+      <div class="px-6 py-6 sm:p-8">
         <div v-if="loading" class="text-center py-8">
-          <div class="inline-flex items-center px-4 py-2 font-semibold leading-6 text-sm shadow rounded-md text-gray-500 bg-white transition ease-in-out duration-150 cursor-not-allowed">
-            <svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-gray-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+          <div class="inline-flex items-center px-4 py-2 font-semibold leading-6 text-sm shadow rounded-xl text-blue-600 bg-white/80 backdrop-blur-sm transition ease-in-out duration-150 cursor-not-allowed">
+            <svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-blue-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
               <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
               <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
             </svg>
@@ -85,13 +85,13 @@
           </div>
         </div>
         <div v-else-if="filteredDoctors.length === 0" class="text-center py-12">
-          <svg class="mx-auto h-12 w-12 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <svg class="mx-auto h-12 w-12 text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
           </svg>
-          <h3 class="mt-2 text-sm font-medium text-gray-900">No doctors</h3>
-          <p class="mt-1 text-sm text-gray-500">Get started by adding a new doctor.</p>
+          <h3 class="mt-2 text-sm font-medium text-blue-700">No doctors</h3>
+          <p class="mt-1 text-sm text-blue-500">Get started by adding a new doctor.</p>
           <div class="mt-6">
-            <button class="inline-flex items-center px-4 py-2 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+            <button class="inline-flex items-center px-6 py-3 border border-transparent shadow-lg text-sm font-medium rounded-xl text-white bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-all duration-200">
               <svg class="-ml-1 mr-2 h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/>
               </svg>
@@ -101,30 +101,30 @@
         </div>
         <div v-else class="overflow-hidden">
           <div class="overflow-x-auto">
-            <table class="min-w-full divide-y divide-gray-200">
-              <thead class="bg-gray-50">
+            <table class="min-w-full divide-y divide-blue-200">
+              <thead class="bg-gradient-to-r from-blue-50 to-blue-100">
                 <tr>
-                  <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Doctor</th>
-                  <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Specialization</th>
-                  <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Contact</th>
-                  <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Email</th>
+                  <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-blue-600 uppercase tracking-wider">Doctor</th>
+                  <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-blue-600 uppercase tracking-wider">Specialization</th>
+                  <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-blue-600 uppercase tracking-wider">Contact</th>
+                  <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-blue-600 uppercase tracking-wider">Email</th>
                   <th scope="col" class="relative px-6 py-3">
                     <span class="sr-only">Actions</span>
                   </th>
                 </tr>
               </thead>
-              <tbody class="bg-white divide-y divide-gray-200">
-                <tr v-for="doctor in filteredDoctors" :key="doctor.id" class="hover:bg-gray-50">
+              <tbody class="bg-white/80 backdrop-blur-sm divide-y divide-blue-200">
+                <tr v-for="doctor in filteredDoctors" :key="doctor.id" class="hover:bg-blue-50/50 transition-colors duration-200">
                   <td class="px-6 py-4 whitespace-nowrap">
                     <div class="flex items-center">
                       <div class="flex-shrink-0 h-10 w-10">
-                        <div class="h-10 w-10 rounded-full bg-green-100 flex items-center justify-center">
-                          <span class="text-sm font-medium text-green-600">{{ doctor.name.charAt(0) }}</span>
+                        <div class="h-10 w-10 rounded-full bg-blue-100 flex items-center justify-center">
+                          <span class="text-sm font-medium text-blue-600">{{ doctor.name.charAt(0) }}</span>
                         </div>
                       </div>
                       <div class="ml-4">
-                        <div class="text-sm font-medium text-gray-900">Dr. {{ doctor.name }}</div>
-                        <div class="text-sm text-gray-500">ID: {{ doctor.id }}</div>
+                        <div class="text-sm font-medium text-blue-900">Dr. {{ doctor.name }}</div>
+                        <div class="text-sm text-blue-600">ID: {{ doctor.id }}</div>
                       </div>
                     </div>
                   </td>
@@ -133,20 +133,20 @@
                       {{ doctor.specialization }}
                     </span>
                   </td>
-                  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{{ doctor.contact }}</td>
-                  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ doctor.email }}</td>
+                  <td class="px-6 py-4 whitespace-nowrap text-sm text-blue-700">{{ doctor.contact }}</td>
+                  <td class="px-6 py-4 whitespace-nowrap text-sm text-blue-600">{{ doctor.email }}</td>
                       <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
                         <button 
                           v-if="authStore.userRole === 'admin'"
                           @click="openEditModal(doctor)" 
-                          class="text-blue-600 hover:text-blue-900 mr-4"
+                          class="text-blue-600 hover:text-blue-800 mr-4 font-medium transition-colors duration-200"
                         >
                           Edit
                         </button>
                         <button 
                           v-if="authStore.userRole === 'admin'"
                           @click="deleteDoctor(doctor)" 
-                          class="text-red-600 hover:text-red-900"
+                          class="text-red-600 hover:text-red-800 font-medium transition-colors duration-200"
                         >
                           Delete
                         </button>

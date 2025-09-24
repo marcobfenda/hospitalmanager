@@ -2,24 +2,35 @@
   <div class="max-w-4xl mx-auto">
     <!-- Page Header -->
     <div class="mb-8">
-      <h1 class="text-3xl font-bold text-gray-900">My Profile</h1>
-      <p class="mt-2 text-gray-600">Manage your account information and settings</p>
+      <h1 class="text-3xl font-bold bg-gradient-to-r from-blue-600 to-blue-800 bg-clip-text text-transparent">My Profile</h1>
+      <p class="mt-2 text-blue-600">Manage your account information and settings</p>
     </div>
 
     <!-- Profile Information Card -->
-    <div class="bg-white shadow rounded-lg">
+    <div class="bg-gradient-to-br from-white to-blue-50 shadow-xl rounded-xl border border-blue-100">
       <div class="px-6 py-4 border-b border-gray-200">
         <div class="flex items-center justify-between">
           <h2 class="text-lg font-medium text-gray-900">Account Information</h2>
-          <button
-            @click="openProfileModal"
-            class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-colors duration-200"
-          >
-            <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
-            </svg>
-            Edit Profile
-          </button>
+          <div class="flex space-x-3">
+            <button
+              @click="refreshUserData"
+              class="inline-flex items-center px-3 py-2 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-colors duration-200"
+            >
+              <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+              </svg>
+              Refresh Data
+            </button>
+            <button
+              @click="openProfileModal"
+              class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-colors duration-200"
+            >
+              <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+              </svg>
+              Edit Profile
+            </button>
+          </div>
         </div>
       </div>
 
@@ -53,6 +64,9 @@
             <dt class="text-sm font-medium text-gray-500">Account Created</dt>
             <dd class="mt-1 text-sm text-gray-900">
               {{ authStore.user?.created_at ? formatDate(authStore.user.created_at) : 'Unknown' }}
+              <span v-if="!authStore.user?.created_at" class="text-xs text-gray-400 ml-2">
+                (Click "Refresh Data" to update)
+              </span>
             </dd>
           </div>
         </dl>
@@ -91,7 +105,7 @@
 </template>
 
 <script>
-import { ref } from 'vue'
+import { ref, onMounted } from 'vue'
 import { useAuthStore } from '../stores/auth'
 import ProfileModal from '../components/ProfileModal.vue'
 
@@ -103,6 +117,11 @@ export default {
   setup() {
     const authStore = useAuthStore()
     const profileModalOpen = ref(false)
+
+    // Debug: Log user data
+    console.log('Profile page - User data:', authStore.user)
+    console.log('Profile page - Created at:', authStore.user?.created_at)
+    console.log('Profile page - LocalStorage user:', localStorage.getItem('user'))
 
     const openProfileModal = () => {
       profileModalOpen.value = true
@@ -116,6 +135,27 @@ export default {
       // Profile was updated successfully
       // The auth store will have the updated user data
     }
+
+    const refreshUserData = async () => {
+      try {
+        console.log('Refreshing user data...')
+        await authStore.checkAuth()
+        console.log('Profile page - Refreshed user data:', authStore.user)
+        console.log('Profile page - Created at:', authStore.user?.created_at)
+      } catch (error) {
+        console.error('Error refreshing user data:', error)
+      }
+    }
+
+    // Refresh user data when component mounts
+    onMounted(async () => {
+      try {
+        await authStore.checkAuth()
+        console.log('Profile page - Refreshed user data:', authStore.user)
+      } catch (error) {
+        console.error('Error refreshing user data:', error)
+      }
+    })
 
     const getRoleBadgeClass = (role) => {
       switch (role) {
@@ -132,12 +172,25 @@ export default {
 
     const formatDate = (dateString) => {
       if (!dateString) return 'Unknown'
-      const date = new Date(dateString)
-      return date.toLocaleDateString('en-US', {
-        year: 'numeric',
-        month: 'long',
-        day: 'numeric'
-      })
+      
+      try {
+        // Handle ISO date format
+        const date = new Date(dateString)
+        
+        // Check if date is valid
+        if (isNaN(date.getTime())) {
+          return 'Unknown'
+        }
+        
+        return date.toLocaleDateString('en-US', {
+          year: 'numeric',
+          month: 'long',
+          day: 'numeric'
+        })
+      } catch (error) {
+        console.error('Error formatting date:', error)
+        return 'Unknown'
+      }
     }
 
     return {
@@ -146,6 +199,7 @@ export default {
       openProfileModal,
       closeProfileModal,
       handleProfileUpdate,
+      refreshUserData,
       getRoleBadgeClass,
       formatDate
     }
